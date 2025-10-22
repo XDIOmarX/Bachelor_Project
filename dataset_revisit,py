@@ -1,0 +1,35 @@
+
+# File paths
+input_file_path = 'cleananercorp_TRAIN_no_duplicates.txt'
+output_file_path = 'cleananercorp_TRAIN_no_duplicates2.txt'
+
+def remove_duplicate_sentences(file_path, output_path):
+    with open(file_path, 'r', encoding='utf-8') as file:
+        lines = file.readlines()
+    
+    # Group lines into sentences
+    sentences = []
+    current_sentence = []
+    for line in lines:
+        if line.strip() == "":
+            if current_sentence:
+                sentences.append("\n".join(current_sentence))
+                current_sentence = []
+        else:
+            current_sentence.append(line.strip())
+    # Add the last sentence if the file doesn't end with an empty line
+    if current_sentence:
+        sentences.append("\n".join(current_sentence))
+    
+    # Remove duplicates
+    unique_sentences = list(set(sentences))
+    
+    # Write back to a new file with empty lines between sentences
+    with open(output_path, 'w', encoding='utf-8') as output_file:
+        for sentence in sorted(unique_sentences):  # Sorting ensures consistent order
+            output_file.write(sentence + "\n\n")
+
+# Remove duplicates
+remove_duplicate_sentences(input_file_path, output_file_path)
+
+output_file_path
